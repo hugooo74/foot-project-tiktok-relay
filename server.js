@@ -7,6 +7,7 @@ function handle(req, res) {
   if (!req.url || req.url.length > 8192 || !req.url.startsWith('/') || req.url.startsWith('//')) { res.writeHead(400); return res.end(); }
   let url;
   try { url = new URL(req.url, 'http://localhost'); } catch { res.writeHead(400); return res.end(); }
+  if (req.method === 'GET' && url.pathname === '/tiktokuNOlJTFmmPorkKF2RVRTjyJEeGxcYKIU.txt') { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('tiktok-developers-site-verification=uNOlJTFmmPorkKF2RVRTjyJEeGxcYKIU\n'); }
   if (req.method === 'GET' && url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
   if (req.method !== 'GET' || url.pathname !== '/integrations/social/tiktok') { res.writeHead(404); return res.end(); }
   const codes = url.searchParams.getAll('code');
