@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: foot-project-tiktok-relay
+    runtime: node
+    plan: free
+    buildCommand: node --check server.js
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.23.4
